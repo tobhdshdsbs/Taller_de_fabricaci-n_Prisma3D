@@ -1,9 +1,5 @@
 package cl.taller.prisma3D;
 
-import javafx.scene.paint.Material;
-
-import static java.lang.reflect.Array.set;
-
 public class ImpresionFDM extends Impresion {
     private int id;
     private int encargo;
@@ -56,16 +52,6 @@ public class ImpresionFDM extends Impresion {
                 ", descripcion='" + getDescripcion() + '\'' +
                 ", gramos=" + gramos + "g" +
                 '}';
-    }
-
-    @Override
-    public double calcularCosto() {
-        return 0;
-    }
-
-    @Override
-    public int calcularTiempo() {
-        return 0;
     }
 }
 

@@ -57,8 +57,5 @@ public abstract class Impresion {
     public void setPrioridad(int prioridad) {
         this.prioridad = prioridad;
     }
-
-    public abstract double calcularCosto();
-    public abstract int calcularTiempo();
 }
 
