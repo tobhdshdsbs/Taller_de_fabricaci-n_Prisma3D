@@ -2,6 +2,7 @@ DROP DATABASE IF EXISTS prisma3d;
 CREATE DATABASE prisma3d CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE prisma3d;
 
+--- tabla actulizada
 CREATE TABLE tipo_impresion (
                                 id_tipo      INT          NOT NULL,
                                 descripcion  VARCHAR(30)  NOT NULL,
