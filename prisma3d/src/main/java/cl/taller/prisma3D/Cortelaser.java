@@ -39,8 +39,17 @@ public class Cortelaser extends Impresion {
     }
     @Override
     public String toString() {
+        int precio = minutos_corte * 500;
+
+        if (material_plancha == 2) {
+            precio = precio + 2000;
+        }
+
+        precio = precio * getCantidad();
+
         return super.toString()
                 + " | Material de plancha: " + material_plancha
-                + " | Minutos de corte: " + minutos_corte;
+                + " | Minutos de corte: " + minutos_corte
+                + " | Precio total: $" + precio;
     }
 }

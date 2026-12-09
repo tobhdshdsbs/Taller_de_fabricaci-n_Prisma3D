@@ -1,6 +1,6 @@
 package cl.taller.prisma3D;
 
-public class Impresionenresina extends Impresion {
+public class Impresionenresina extends Impresion implements ConsumeMaterial {
     private int id;
     private int encargo;
     private String descripcion;
@@ -39,8 +39,21 @@ public class Impresionenresina extends Impresion {
     @Override
     public String toString() {
         String curadoTexto = curadoadicional ? "Sí" : "No";
+        int precio = milimetros * 120;
+
+        if (curadoadicional) {
+            precio = precio + 1500;
+        }
         return super.toString()
                 + " | Milímetros: " + milimetros
-                + " | Curado adicional: " + curadoTexto;
+                + " | Curado adicional: " + curadoTexto
+                + " | Precio total: $" + (precio * getCantidad());
     }
+
+    @Override
+    public int materialTotal() {
+        return milimetros * getCantidad();
+    }
+
+
 }

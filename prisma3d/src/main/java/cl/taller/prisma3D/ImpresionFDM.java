@@ -1,6 +1,6 @@
 package cl.taller.prisma3D;
 
-public class ImpresionFDM extends Impresion {
+public class ImpresionFDM extends Impresion implements ConsumeMaterial {
     private int id;
     private int encargo;
     private String descripcion;
@@ -47,11 +47,26 @@ public class ImpresionFDM extends Impresion {
 
     @Override
     public String toString() {
+        int precio = 0;
+
+        if (material == 1) {
+            precio = gramos * 40;
+        } else if (material == 2) {
+            precio = gramos * 55;
+        } else if (material == 3) {
+            precio = gramos * 60;
+        }
         return "ImpresionFDM{" +
                 "id=" + getId() +
                 ", descripcion='" + getDescripcion() + '\'' +
                 ", gramos=" + gramos + "g" +
+                ", precio total=$" + (precio * getCantidad()) +
                 '}';
+    }
+
+    @Override
+    public int materialTotal() {
+        return gramos * getCantidad();
     }
 }
 

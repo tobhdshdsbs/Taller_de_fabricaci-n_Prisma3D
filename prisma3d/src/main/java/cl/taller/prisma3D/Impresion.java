@@ -57,5 +57,14 @@ public abstract class Impresion {
     public void setPrioridad(int prioridad) {
         this.prioridad = prioridad;
     }
+
+    @Override
+    public String toString() {
+        return "ID: " + id
+                + " | Encargo: " + encargo
+                + " | Descripción: " + descripcion
+                + " | Cantidad: " + cantidad
+                + " | Prioridad: " + prioridad;
+    }
 }
 
