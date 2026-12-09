@@ -1,4 +1,4 @@
-package cl.taller.prisma3D;
+package cl.taller.prisma3D.model;
 
 public class Cortelaser extends Impresion {
     private int id;

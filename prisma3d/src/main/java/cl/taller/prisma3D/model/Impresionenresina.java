@@ -1,4 +1,4 @@
-package cl.taller.prisma3D;
+package cl.taller.prisma3D.model;
 
 public class Impresionenresina extends Impresion implements ConsumeMaterial {
     private int id;

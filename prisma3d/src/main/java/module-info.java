@@ -3,6 +3,8 @@ module com.example.prisma3d {
     requires javafx.fxml;
 
 
+
     opens com.example.prisma3d to javafx.fxml;
-    exports com.example.prisma3d;
+    exports cl.taller.prisma3D;
+    opens cl.taller.prisma3D to javafx.fxml;
 }

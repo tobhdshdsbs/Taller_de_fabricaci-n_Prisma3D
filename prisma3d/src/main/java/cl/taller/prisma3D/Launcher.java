@@ -1,4 +1,4 @@
-package com.example.prisma3d;
+package cl.taller.prisma3D;
 
 import javafx.application.Application;
 
