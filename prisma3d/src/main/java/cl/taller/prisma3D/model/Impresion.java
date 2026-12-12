@@ -23,7 +23,6 @@ public abstract class Impresion {
 
     public void setId(int id) {
         if(id<0) {
-
             throw new IllegalArgumentException("El identificador no puede ser negativo.");
         }else {
 
@@ -73,5 +72,7 @@ public abstract class Impresion {
     }
 
 
+    public abstract double calcularCostoEncargo();
+    public abstract String getTipo();
 }
 

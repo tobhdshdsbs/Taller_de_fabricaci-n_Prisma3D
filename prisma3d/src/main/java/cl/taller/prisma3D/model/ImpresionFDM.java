@@ -1,11 +1,15 @@
 package cl.taller.prisma3D.model;
 
-public class ImpresionFDM extends Impresion implements ConsumeMaterial {
+public class ImpresionFDM extends Impresion {
+
+    private String TIPO = "FDM";
 
     private int material;
     private int gramos;
 
-    private int costoPla = 40, costoPETG = 55, costoABS = 60;
+    private double costoPla = 40, costoPETG = 55, costoABS = 60;
+    private  double costoPrioridad = 1.25;
+
 
     public ImpresionFDM(int id, int encargo, String descripcion, int cantidad, int prioridad, int material, int gramos) {
         super(id, encargo, descripcion, cantidad, prioridad);
@@ -41,19 +45,30 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
 
     }
 
-///a
-    public int calcularCostoEncargo() {
+    @Override
+    public double calcularCostoEncargo() {
 
-        int costo = 0;
+        double costo = 0;
         if (material == 1) {
-            costoPla +=  40*gramos;
+            costo +=  costoPla*gramos;
         } else if (material == 2 ) {
-            costoPETG +=  55*gramos;
+            costo +=  costoPETG*gramos;
         } else if (material == 3) {
-            costoABS +=  60*gramos;
+            costo +=  costoABS*gramos;
         }
+
+        if (getPrioridad() == 2 )
+        {
+            costo += costo*costoPrioridad;
+        }
+
         return costo;
 
+    }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 
 
@@ -76,9 +91,6 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
                 '}';
     }
 
-    @Override
-    public int materialTotal() {
-        return gramos * getCantidad();
-    }
+
 }
 

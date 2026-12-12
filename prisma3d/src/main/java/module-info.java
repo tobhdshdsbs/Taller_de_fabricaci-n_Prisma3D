@@ -1,7 +1,7 @@
 module com.example.prisma3d {
     requires javafx.controls;
     requires javafx.fxml;
-
+    requires java.sql;
 
 
     opens com.example.prisma3d to javafx.fxml;
