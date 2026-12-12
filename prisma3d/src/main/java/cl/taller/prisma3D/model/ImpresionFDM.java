@@ -41,7 +41,7 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
 
     }
 
-///<
+///a
     public int calcularCostoEncargo() {
 
         int costo = 0;
