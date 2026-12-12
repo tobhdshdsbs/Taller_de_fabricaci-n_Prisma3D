@@ -72,5 +72,6 @@ public abstract class Impresion {
     }
 
 
+    public abstract double calcularCostoEncargo();
 }
 

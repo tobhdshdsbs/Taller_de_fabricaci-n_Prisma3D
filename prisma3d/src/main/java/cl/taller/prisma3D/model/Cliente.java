@@ -20,6 +20,11 @@ public class Cliente {
     }
 
     public void setRut(String rut) {
+        if (rut == null || rut.isBlank())
+        {
+            throw new IllegalArgumentException("El rut no puede estar vacío.");
+        }
+
         this.rut = rut;
     }
 
@@ -27,8 +32,13 @@ public class Cliente {
         return nombrecompleto;
     }
 
-    public void setNombrecompleto(String nombrecompleto) {
-        this.nombrecompleto = nombrecompleto;
+    public void setNombrecompleto(String nombreCompleto) {
+
+        if (nombreCompleto == null || nombreCompleto.isBlank())
+        {
+            throw new IllegalArgumentException("El nombreCompleto no puede estar vacío.");
+        }
+        this.nombrecompleto = nombreCompleto;
     }
 
     public String getCorreo() {
@@ -36,6 +46,11 @@ public class Cliente {
     }
 
     public void setCorreo(String correo) {
+        if (correo == null || correo.isBlank())
+        {
+            throw new IllegalArgumentException("El correo no puede estar vacío.");
+        }
+
         this.correo = correo;
     }
 

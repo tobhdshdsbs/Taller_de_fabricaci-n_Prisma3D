@@ -1,6 +1,6 @@
 package cl.taller.prisma3D.model;
 
-public class ImpresionFDM extends Impresion implements ConsumeMaterial {
+public class ImpresionFDM extends Impresion {
 
     private int material;
     private int gramos;
@@ -84,9 +84,6 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
                 '}';
     }
 
-    @Override
-    public int materialTotal() {
-        return gramos * getCantidad();
-    }
+
 }
 

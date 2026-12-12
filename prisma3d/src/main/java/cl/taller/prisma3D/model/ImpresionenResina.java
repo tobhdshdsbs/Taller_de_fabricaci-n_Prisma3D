@@ -1,6 +1,6 @@
 package cl.taller.prisma3D.model;
 
-public class ImpresionenResina extends Impresion implements ConsumeMaterial {
+public class ImpresionenResina extends Impresion implements ConCurado {
 
     private int milimetros;
     private boolean curadoaDicional;
@@ -27,15 +27,17 @@ public class ImpresionenResina extends Impresion implements ConsumeMaterial {
             );
         }
     }
-
+    @Override
     public boolean isCuradoaDicional() {
         return curadoaDicional;
     }
 
+    @Override
     public void setCuradoaDicional(boolean curadoaDicional) {
         this.curadoaDicional = curadoaDicional;
     }
 
+    @Override
     public double calcularCostoEncargo(){
 
         double costo = costoPorMM*milimetros;
@@ -66,10 +68,6 @@ public class ImpresionenResina extends Impresion implements ConsumeMaterial {
                 + " | Precio total: $" + (precio * getCantidad());
     }
 
-    @Override
-    public int materialTotal() {
-        return milimetros * getCantidad();
-    }
 
 
 }
