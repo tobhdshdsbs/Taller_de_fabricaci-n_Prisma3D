@@ -35,7 +35,7 @@ public class ImpresionenResina extends Impresion implements ConsumeMaterial {
         this.curadoaDicional = curadoaDicional;
     }
 
-    public int calcularCostoEncargo8(){
+    public int calcularCostoEncargo(){
 
         int costo = costoPorMM*milimetros;
         if (this.curadoaDicional){

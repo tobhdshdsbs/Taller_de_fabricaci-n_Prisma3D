@@ -5,6 +5,8 @@ public class Cortelaser extends Impresion {
 
     private int material_plancha;
     private int minutos_corte;
+    private int valorBase = 500;
+    private int valorAdicionalAcrilico = 200;
 
     public Cortelaser(int id, int encargo, String descripcion, int cantidad, int prioridad, int material_plancha, int minutos_corte){
         super(id, encargo, descripcion, cantidad, prioridad);
@@ -44,6 +46,18 @@ public class Cortelaser extends Impresion {
                     "Los minutos de corte deben estar entre 1 y 240."
             );
         }
+    }
+
+
+    public int calcularCostoEncargo(){
+
+        int costo=valorBase*minutos_corte;
+
+        if (material_plancha == 2 ){
+            costo+= valorAdicionalAcrilico;
+        }
+
+        return costo;
     }
 
 
