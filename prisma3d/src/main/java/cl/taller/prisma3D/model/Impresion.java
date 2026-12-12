@@ -73,5 +73,6 @@ public abstract class Impresion {
 
 
     public abstract double calcularCostoEncargo();
+    public abstract String getTipo();
 }
 

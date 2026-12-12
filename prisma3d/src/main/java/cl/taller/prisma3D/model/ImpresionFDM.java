@@ -2,6 +2,8 @@ package cl.taller.prisma3D.model;
 
 public class ImpresionFDM extends Impresion {
 
+    private String TIPO = "FDM";
+
     private int material;
     private int gramos;
 
@@ -43,16 +45,16 @@ public class ImpresionFDM extends Impresion {
 
     }
 
-///a
+    @Override
     public double calcularCostoEncargo() {
 
         double costo = 0;
         if (material == 1) {
-            costoPla +=  40*gramos;
+            costo +=  costoPla*gramos;
         } else if (material == 2 ) {
-            costoPETG +=  55*gramos;
+            costo +=  costoPETG*gramos;
         } else if (material == 3) {
-            costoABS +=  60*gramos;
+            costo +=  costoABS*gramos;
         }
 
         if (getPrioridad() == 2 )
@@ -62,6 +64,11 @@ public class ImpresionFDM extends Impresion {
 
         return costo;
 
+    }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 
 

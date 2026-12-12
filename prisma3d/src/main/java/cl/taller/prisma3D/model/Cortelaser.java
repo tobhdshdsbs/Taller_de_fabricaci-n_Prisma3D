@@ -3,6 +3,8 @@ package cl.taller.prisma3D.model;
 public class Cortelaser extends Impresion {
 
 
+    private String TIPO = "Laser";
+
     private int material_plancha;
     private int minutos_corte;
     private  double costoPrioridad = 1.25;
@@ -50,6 +52,7 @@ public class Cortelaser extends Impresion {
     }
 
 
+    @Override
     public double calcularCostoEncargo(){
 
         double costo=valorBase*minutos_corte;
@@ -65,7 +68,10 @@ public class Cortelaser extends Impresion {
         return costo;
     }
 
-
+    @Override
+    public String getTipo() {
+        return TIPO;
+    }
 
 
     @Override
