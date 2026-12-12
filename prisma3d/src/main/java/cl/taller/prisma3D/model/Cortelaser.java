@@ -1,11 +1,8 @@
 package cl.taller.prisma3D.model;
 
 public class Cortelaser extends Impresion {
-    private int id;
-    private int encargo;
-    private String descripcion;
-    private int cantidad;
-    private int prioridad;
+
+
     private int material_plancha;
     private int minutos_corte;
 
@@ -22,7 +19,15 @@ public class Cortelaser extends Impresion {
     }
 
     public void setMaterial_plancha(int material_plancha) {
-        this.material_plancha = material_plancha;
+
+        if (material_plancha >= 1 && material_plancha <= 3){
+            this.material_plancha = material_plancha;
+        }else {
+            throw new IllegalArgumentException("NO EXISTE ESTE TIPO DE MATERIAL");
+        }
+
+
+
     }
 
     public int getMinutos_corte() {
@@ -30,13 +35,18 @@ public class Cortelaser extends Impresion {
     }
 
     public void setMinutos_corte(int minutos_corte) {
-        if (minutos_corte < 1 || minutos_corte > 240) {
+        if (minutos_corte >= 1 && minutos_corte <= 240) {
+        this.minutos_corte = minutos_corte;}
+        else {
             throw new IllegalArgumentException(
                     "Los minutos de corte deben estar entre 1 y 240."
             );
         }
-        this.minutos_corte = minutos_corte;
     }
+
+
+
+
     @Override
     public String toString() {
         int precio = minutos_corte * 500;
