@@ -5,7 +5,9 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
     private int material;
     private int gramos;
 
-    private int costoPla = 40, costoPETG = 55, costoABS = 60;
+    private double costoPla = 40, costoPETG = 55, costoABS = 60;
+    private  double costoPrioridad = 1.25;
+
 
     public ImpresionFDM(int id, int encargo, String descripcion, int cantidad, int prioridad, int material, int gramos) {
         super(id, encargo, descripcion, cantidad, prioridad);
@@ -42,9 +44,9 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
     }
 
 ///a
-    public int calcularCostoEncargo() {
+    public double calcularCostoEncargo() {
 
-        int costo = 0;
+        double costo = 0;
         if (material == 1) {
             costoPla +=  40*gramos;
         } else if (material == 2 ) {
@@ -52,6 +54,12 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
         } else if (material == 3) {
             costoABS +=  60*gramos;
         }
+
+        if (getPrioridad() == 2 )
+        {
+            costo += costo*costoPrioridad;
+        }
+
         return costo;
 
     }
