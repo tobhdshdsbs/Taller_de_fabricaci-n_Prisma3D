@@ -1,0 +1,70 @@
+package cl.taller.prisma3D.model;
+
+public class ImpresionenResina extends Impresion implements ConsumeMaterial {
+
+    private int milimetros;
+    private boolean curadoaDicional;
+    private int costoPorMM = 120;
+    private int CostoCurado = 1500;
+
+    public ImpresionenResina(int id, int encargo, String descripcion, int cantidad, int prioridad, int milimetros, boolean curadoadicional){
+        super(id, encargo, descripcion, cantidad, prioridad);
+        this.setMilimetros(milimetros);
+        this.setCuradoaDicional(curadoadicional);
+    }
+
+    public int getMilimetros() {
+        return milimetros;
+    }
+
+    public void setMilimetros(int milimetros){
+        if (milimetros >= 1 && milimetros <= 1000) {
+            this.milimetros = milimetros;
+        }else {
+            throw new IllegalArgumentException(
+                    "Los milímetros deben estar entre 1 y 1000."
+            );
+        }
+    }
+
+    public boolean isCuradoaDicional() {
+        return curadoaDicional;
+    }
+
+    public void setCuradoaDicional(boolean curadoaDicional) {
+        this.curadoaDicional = curadoaDicional;
+    }
+
+    public int calcularCostoEncargo8(){
+
+        int costo = costoPorMM*milimetros;
+        if (this.curadoaDicional){
+            costo += CostoCurado;
+        }
+        return costo;
+    }
+
+
+
+
+    @Override
+    public String toString() {
+        String curadoTexto = curadoaDicional ? "Sí" : "No";
+        int precio = milimetros * 120;
+
+        if (curadoaDicional) {
+            precio = precio + 1500;
+        }
+        return super.toString()
+                + " | Milímetros: " + milimetros
+                + " | Curado adicional: " + curadoTexto
+                + " | Precio total: $" + (precio * getCantidad());
+    }
+
+    @Override
+    public int materialTotal() {
+        return milimetros * getCantidad();
+    }
+
+
+}

@@ -32,8 +32,6 @@ public abstract class Impresion {
 
     }
 
-
-
     public String getDescripcion() {
         return this.descripcion;
     }

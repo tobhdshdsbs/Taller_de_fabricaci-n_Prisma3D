@@ -1,23 +1,26 @@
 package cl.taller.prisma3D.model;
 
 public class ImpresionFDM extends Impresion implements ConsumeMaterial {
-    private int id;
-    private int encargo;
-    private String descripcion;
-    private int cantidad;
-    private int prioridad;
+
     private int material;
     private int gramos;
 
+    private int costoPla = 40, costoPETG = 55, costoABS = 60;
+
     public ImpresionFDM(int id, int encargo, String descripcion, int cantidad, int prioridad, int material, int gramos) {
         super(id, encargo, descripcion, cantidad, prioridad);
-        setMaterial(material);
-        setGramos(gramos);
+        this.setMaterial(material);
+        this.setGramos(gramos);
 
     }
 
     public void setMaterial(int material) {
-        this.material = material;
+
+        if (material >= 1 && material <= 3){
+            this.material = material;
+        }else {
+            throw new IllegalArgumentException("NO EXISTE ESTE TIPO DE MATERIAL");
+        }
     }
 
     public int getMaterial() {
@@ -29,19 +32,28 @@ public class ImpresionFDM extends Impresion implements ConsumeMaterial {
     }
 
     public void setGramos(int gramos) {
-        this.gramos = gramos;
-    }
-    @Override
-    public String getDescripcion() {
-        String nombreMaterial = "";
-        if (material == 1) {
-            nombreMaterial = "PLA";
-        } else if (material == 2) {
-            nombreMaterial = "PETG";
-        } else if (material == 3) {
-            nombreMaterial = "ABS";
+
+        if (gramos >= 1 && gramos <= 2000){
+            this.gramos = gramos;
+        }else {
+            throw new IllegalArgumentException("CANTIDAD DE GRAMOS INVALIDA");
         }
-        return super.getDescripcion() + " - Material: " + nombreMaterial;
+
+    }
+
+///s
+    public int calcularCostoEncargo() {
+
+        int costo = 0;
+        if (material == 1) {
+            costoPla +=  40*gramos;
+        } else if (material == 2 ) {
+            costoPETG +=  55*gramos;
+        } else if (material == 3) {
+            costoABS +=  60*gramos;
+        }
+        return costo;
+
     }
 
 
