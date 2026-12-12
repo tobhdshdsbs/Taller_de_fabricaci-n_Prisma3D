@@ -6,7 +6,7 @@ public abstract class Impresion {
     private String descripcion;
     private int cantidad;
     private int prioridad;
-
+///"
     public Impresion(int id, int encargo, String descripcion, int cantidad, int prioridad){
         this.id = id;
         this.descripcion = descripcion;

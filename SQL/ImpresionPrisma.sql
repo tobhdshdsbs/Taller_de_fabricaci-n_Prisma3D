@@ -20,7 +20,7 @@ CREATE TABLE cliente (
 
 CREATE TABLE impresion (
                            id               INT         NOT NULL AUTO_INCREMENT,
-                           encargo          VARCHAR(30)         NOT NULL,
+                           encargo          VARCHAR(40)         NOT NULL,
                            rut_cliente      VARCHAR(12) NOT NULL,
                            descripcion      VARCHAR(20) NOT NULL,
                            cantidad         INT         NOT NULL,

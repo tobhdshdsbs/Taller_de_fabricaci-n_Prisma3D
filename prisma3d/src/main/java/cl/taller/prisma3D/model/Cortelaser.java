@@ -14,7 +14,7 @@ public class Cortelaser extends Impresion {
 
     }
 
-    ///#
+    ///1
 
     public int getMaterial_plancha() {
         return material_plancha;

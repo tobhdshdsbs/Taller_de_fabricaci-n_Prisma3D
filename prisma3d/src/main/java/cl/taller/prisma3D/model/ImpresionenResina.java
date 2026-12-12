@@ -12,7 +12,7 @@ public class ImpresionenResina extends Impresion implements ConsumeMaterial {
         this.setMilimetros(milimetros);
         this.setCuradoaDicional(curadoadicional);
     }
-
+//a
     public int getMilimetros() {
         return milimetros;
     }
