@@ -3,12 +3,21 @@ package cl.taller.prisma3D.model;
 public abstract class Impresion {
 
     private int id;
+
+    private  String nombre;
+    private String rut;
+    private  String correo;
+
     private String descripcion;
     private int cantidad;
     private int prioridad;
 ///"s
-    public Impresion(int id, int encargo, String descripcion, int cantidad, int prioridad){
+    public Impresion(int id,String nombre, String rut,String correo , String descripcion, int cantidad, int prioridad){
         this.id = id;
+
+        this.nombre = nombre;
+        this.rut = rut;
+        this.correo = correo;
         this.descripcion = descripcion;
         this.cantidad =cantidad;
         this.prioridad =prioridad;
@@ -27,6 +36,48 @@ public abstract class Impresion {
         }else {
 
             this.id = id;
+        }
+
+    }
+
+
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        if (nombre != null && !nombre.isBlank()) {
+            this.nombre = nombre.trim();
+        } else {
+            throw new IllegalArgumentException("la descripcion no puede estar vacío.");
+        }
+    }
+
+    public String getRut() {
+        return rut;
+    }
+
+    public void setRut(String rut) {
+        if (rut != null && !rut.isBlank()) {
+            this.rut = rut.trim();
+        } else {
+            throw new IllegalArgumentException("la descripcion no puede estar vacío.");
+        }
+
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+
+
+        if (correo != null && !correo.isBlank()) {
+            this.correo = correo.trim();
+        } else {
+            throw new IllegalArgumentException("la descripcion no puede estar vacío.");
         }
 
     }

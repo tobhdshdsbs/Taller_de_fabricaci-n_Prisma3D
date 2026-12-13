@@ -11,8 +11,8 @@ public class Cortelaser extends Impresion {
     private double valorBase = 500;
     private double valorAdicionalAcrilico = 200;
 
-    public Cortelaser(int id, int encargo, String descripcion, int cantidad, int prioridad, int material_plancha, int minutos_corte){
-        super(id, encargo, descripcion, cantidad, prioridad);
+    public Cortelaser(int id,String nombre, String rut,String correo, String descripcion, int cantidad, int prioridad, int material_plancha, int minutos_corte){
+        super(id, nombre,rut,correo, descripcion, cantidad, prioridad);
         setMaterial_plancha(material_plancha);
         setMinutos_corte(minutos_corte);
 

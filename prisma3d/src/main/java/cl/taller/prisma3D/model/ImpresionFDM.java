@@ -11,8 +11,8 @@ public class ImpresionFDM extends Impresion {
     private  double costoPrioridad = 1.25;
 
 
-    public ImpresionFDM(int id, int encargo, String descripcion, int cantidad, int prioridad, int material, int gramos) {
-        super(id, encargo, descripcion, cantidad, prioridad);
+    public ImpresionFDM(int id,String nombre, String rut,String correo , String descripcion, int cantidad, int prioridad, int material, int gramos) {
+        super(id, nombre,rut,correo, descripcion, cantidad, prioridad);
         this.setMaterial(material);
         this.setGramos(gramos);
 

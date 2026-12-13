@@ -12,8 +12,8 @@ public class ImpresionenResina extends Impresion implements ConCurado {
     private double CostoCurado = 1500;
     private  double costoPrioridad = 1.25;
 
-    public ImpresionenResina(int id, int encargo, String descripcion, int cantidad, int prioridad, int milimetros, boolean curadoadicional){
-        super(id, encargo, descripcion, cantidad, prioridad);
+    public ImpresionenResina(int id,String nombre, String rut,String correo, String descripcion, int cantidad, int prioridad, int milimetros, boolean curadoadicional){
+        super(id, nombre,rut,correo, descripcion, cantidad, prioridad);
         this.setMilimetros(milimetros);
         this.setCuradoaDicional(curadoadicional);
     }
