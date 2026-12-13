@@ -4,123 +4,123 @@
 <?import javafx.scene.layout.*?>
 
 <AnchorPane prefHeight="746.0" prefWidth="1112.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.taller.prisma3D.controller.MainController">
-   <children>
-      <Label layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="522.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="TALLER FABRICACION PRISMA3D - REGISTROS DE ENCARGO" />
-      <TableView layoutX="308.0" layoutY="89.0" prefHeight="546.0" prefWidth="796.0">
-        <columns>
-          <TableColumn prefWidth="35.199981689453125" text="ID" />
-          <TableColumn prefWidth="42.600006103515625" text="Tipo" />
-            <TableColumn prefWidth="120.60003662109375" text="Nombre" />
-            <TableColumn prefWidth="75.0" text="Rut" />
-            <TableColumn prefWidth="117.79995727539062" text="Correo" />
-            <TableColumn prefWidth="133.20001220703125" text="Descripcion" />
-            <TableColumn prefWidth="70.79998779296875" text="Cantidad" />
-            <TableColumn prefWidth="69.20001220703125" text="Prioridad" />
-            <TableColumn prefWidth="126.7999267578125" text="Detalle" />
-        </columns>
-      </TableView>
-      <VBox layoutX="13.0" layoutY="89.0" prefHeight="538.0" prefWidth="274.0">
-         <children>
-            <GridPane prefHeight="208.0" prefWidth="274.0">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="137.0" text="Tipo" />
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="135.0" text="Correo" GridPane.rowIndex="3" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Descripcion" GridPane.rowIndex="4" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Cantidad" GridPane.rowIndex="5" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Prioridad" GridPane.rowIndex="6" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="163.0" text="Nombre" GridPane.rowIndex="1" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="196.0" text="Rut" GridPane.rowIndex="2" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-               </children>
-            </GridPane>
-            <Separator prefHeight="27.0" prefWidth="274.0" />
-            <GridPane>
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Datos FDM" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="128.0" text="Material" GridPane.rowIndex="1" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="128.0" text="Gramos" GridPane.rowIndex="2" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-               </children>
-            </GridPane>
-            <Separator prefHeight="13.0" prefWidth="274.0" />
-            <GridPane>
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="215.0" minWidth="10.0" prefWidth="129.2" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="149.2" minWidth="10.0" prefWidth="145.2" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="135.0" text="Datos Resina" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Mililitros" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <CheckBox mnemonicParsing="false" prefHeight="18.0" prefWidth="169.0" text="Curado adicional" GridPane.rowIndex="2" />
-               </children>
-            </GridPane>
-            <Separator prefHeight="21.0" prefWidth="274.0" />
-            <GridPane>
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Datos Laser" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Material plancha" GridPane.rowIndex="1" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="130.0" text="Minutos corte" GridPane.rowIndex="2" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-               </children>
-            </GridPane>
-         </children>
-      </VBox>
-      <Label layoutX="37.0" layoutY="63.0" prefHeight="18.0" prefWidth="101.0" text="Datos del Encargo" />
-      <HBox layoutX="14.0" layoutY="654.0" prefHeight="27.0" prefWidth="719.0">
-         <children>
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="77.0" text="Registrar" />
-            <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="23.0" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="134.0" text="Cancelar edición" />
-            <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="125.0" />
-            <Button mnemonicParsing="false" text="editar" />
-            <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="13.0" />
-            <Button mnemonicParsing="false" text="eliminar" />
-         </children>
-      </HBox>
-   </children>
+    <children>
+        <Label layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="522.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="TALLER FABRICACION PRISMA3D - REGISTROS DE ENCARGO" />
+        <TableView fx:id="tabla" layoutX="308.0" layoutY="89.0" prefHeight="546.0" prefWidth="796.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="35.2" text="ID" />
+                <TableColumn fx:id="colTipo" prefWidth="42.6" text="Tipo" />
+                <TableColumn fx:id="colNombre" prefWidth="120.6" text="Nombre" />
+                <TableColumn fx:id="colRut" prefWidth="75.0" text="Rut" />
+                <TableColumn fx:id="colCorreo" prefWidth="117.8" text="Correo" />
+                <TableColumn fx:id="colDescripcion" prefWidth="133.2" text="Descripcion" />
+                <TableColumn fx:id="colCantidad" prefWidth="70.8" text="Cantidad" />
+                <TableColumn fx:id="colPrioridad" prefWidth="69.2" text="Prioridad" />
+                <TableColumn fx:id="colDetalle" prefWidth="126.8" text="Detalle" />
+            </columns>
+        </TableView>
+        <VBox layoutX="13.0" layoutY="89.0" prefHeight="538.0" prefWidth="274.0">
+            <children>
+                <GridPane prefHeight="208.0" prefWidth="274.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="137.0" text="Tipo" />
+                        <ComboBox fx:id="cbTipo" prefWidth="150.0" GridPane.columnIndex="1" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="163.0" text="Nombre" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="196.0" text="Rut" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtRut" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="135.0" text="Correo" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Descripcion" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Cantidad" GridPane.rowIndex="5" />
+                        <TextField fx:id="txtCantidad" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Prioridad" GridPane.rowIndex="6" />
+                        <ComboBox fx:id="cbPrioridad" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                    </children>
+                </GridPane>
+                <Separator prefHeight="27.0" prefWidth="274.0" />
+                <GridPane>
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Datos FDM" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="128.0" text="Material" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cbMaterialFDM" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="128.0" text="Gramos" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtGramos" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+                <Separator prefHeight="13.0" prefWidth="274.0" />
+                <GridPane>
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="215.0" minWidth="10.0" prefWidth="129.2" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="149.2" minWidth="10.0" prefWidth="145.2" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="135.0" text="Datos Resina" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Milimetros" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtMilimetros" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <CheckBox fx:id="chkCurado" mnemonicParsing="false" prefHeight="18.0" prefWidth="169.0" text="Curado adicional" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+                <Separator prefHeight="21.0" prefWidth="274.0" />
+                <GridPane>
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Datos Laser" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Material plancha" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cbMaterialLaser" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label alignment="CENTER" prefHeight="18.0" prefWidth="130.0" text="Minutos corte" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtMinutosCorte" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+        <Label layoutX="37.0" layoutY="63.0" prefHeight="18.0" prefWidth="101.0" text="Datos del Encargo" />
+        <HBox layoutX="14.0" layoutY="654.0" prefHeight="27.0" prefWidth="719.0">
+            <children>
+                <Button fx:id="btnRegistrar" onAction="#onRegistrar" mnemonicParsing="false" prefHeight="26.0" text="Registrar" />
+                <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="23.0" />
+                <Button onAction="#onCancelar" mnemonicParsing="false" prefHeight="26.0" prefWidth="134.0" text="Cancelar edición" />
+                <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="125.0" />
+                <Button onAction="#onEditar" mnemonicParsing="false" text="Editar" />
+                <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="13.0" />
+                <Button onAction="#onEliminar" mnemonicParsing="false" text="Eliminar" />
+            </children>
+        </HBox>
+    </children>
 </AnchorPane>

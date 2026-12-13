@@ -50,7 +50,7 @@ public class ImpresionenResina extends Impresion implements ConCurado {
         }
         if (getPrioridad() == 2 )
         {
-            costo += costo*costoPrioridad;
+            costo *= costoPrioridad;
         }
         return costo;
     }

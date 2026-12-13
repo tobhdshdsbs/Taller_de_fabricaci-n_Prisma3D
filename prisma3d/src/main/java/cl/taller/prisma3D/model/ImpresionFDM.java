@@ -59,7 +59,7 @@ public class ImpresionFDM extends Impresion {
 
         if (getPrioridad() == 2 )
         {
-            costo += costo*costoPrioridad;
+            costo *= costoPrioridad;
         }
 
         return costo;

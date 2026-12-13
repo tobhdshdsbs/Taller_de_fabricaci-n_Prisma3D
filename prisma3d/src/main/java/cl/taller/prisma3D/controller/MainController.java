@@ -1,4 +1,3 @@
-
 package cl.taller.prisma3D.controller;
 
 import cl.taller.prisma3D.dao.ImpresionDAO;
@@ -10,12 +9,12 @@ import cl.taller.prisma3D.model.ImpresionFDM;
 import cl.taller.prisma3D.model.ImpresionenResina;
 import cl.taller.prisma3D.model.Cortelaser;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.collections.FXCollections;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.util.List;
 import java.util.Optional;
 
 public class MainController {
@@ -29,8 +28,9 @@ public class MainController {
     @FXML private TableColumn<Impresion, String> colCorreo;
     @FXML private TableColumn<Impresion, String> colDescripcion;
     @FXML private TableColumn<Impresion, Integer> colCantidad;
-    @FXML private TableColumn<Impresion, Integer> colPrioridad;
+    @FXML private TableColumn<Impresion, String> colPrioridad;
     @FXML private TableColumn<Impresion, String> colDetalle;
+
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtNombre;
     @FXML private TextField txtRut;
@@ -50,6 +50,8 @@ public class MainController {
 
     @FXML private Button btnRegistrar;
 
+    private static final String[] MATERIALES_FDM = {"PLA", "PETG", "ABS"};
+
     private final ImpresionDAO dao = new ImpresionDAOImpl();
 
     private Impresion impresionSeleccionada;
@@ -57,18 +59,9 @@ public class MainController {
     @FXML
     public void initialize() {
 
-        cbTipo.setItems(FXCollections.observableArrayList(
-                "FDM", "Resina", "Laser"
-        ));
-
-        cbPrioridad.setItems(FXCollections.observableArrayList(
-                "Normal", "Urgente"
-        ));
-
-        cbMaterialFDM.setItems(FXCollections.observableArrayList(
-                "PLA", "PETG", "ABS"
-        ));
-
+        cbTipo.setItems(FXCollections.observableArrayList("FDM", "Resina", "Laser"));
+        cbPrioridad.setItems(FXCollections.observableArrayList("Normal", "Urgente"));
+        cbMaterialFDM.setItems(FXCollections.observableArrayList(MATERIALES_FDM));
         cbMaterialLaser.setItems(FXCollections.observableArrayList(
                 "Material 1", "Material 2", "Material 3"
         ));
@@ -94,30 +87,14 @@ public class MainController {
         colCorreo.setCellValueFactory(new PropertyValueFactory<>("correo"));
         colDescripcion.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
-        colPrioridad.setCellValueFactory(new PropertyValueFactory<>("prioridad"));
+
+        colPrioridad.setCellValueFactory(d -> new SimpleStringProperty(
+                d.getValue().getPrioridad() == 1 ? "Normal" : "Urgente"
+        ));
 
         colDetalle.setCellValueFactory(
-                new PropertyValueFactory<>("descripcion")
+                d -> new SimpleStringProperty(obtenerDetalle(d.getValue()))
         );
-
-        colDetalle.setCellFactory(columna -> new TableCell<Impresion, String>() {
-
-            @Override
-            protected void updateItem(String item, boolean vacio) {
-
-                super.updateItem(item, vacio);
-
-                if (vacio || getTableRow() == null ||
-                        getTableRow().getItem() == null) {
-
-                    setText(null);
-
-                } else {
-
-                    setText(obtenerDetalle(getTableRow().getItem()));
-                }
-            }
-        });
     }
 
     @FXML
@@ -129,18 +106,13 @@ public class MainController {
 
             if (impresionSeleccionada == null) {
 
-                Impresion nueva = crearImpresion();
-
-                dao.insertar(nueva);
-
+                dao.insertar(crearImpresion(0));
                 mostrarMensaje("Encargo registrado correctamente.");
 
             } else {
 
-                actualizarDatos(impresionSeleccionada);
-
-                dao.actualizar(impresionSeleccionada);
-
+                // Se crea un objeto nuevo: si algo falla, la tabla no se altera
+                dao.actualizar(crearImpresion(impresionSeleccionada.getId()));
                 mostrarMensaje("Encargo actualizado correctamente.");
             }
 
@@ -157,103 +129,83 @@ public class MainController {
         }
     }
 
-    private Impresion crearImpresion() {
+    private Impresion crearImpresion(int id) {
 
         String nombre = txtNombre.getText().trim();
         String rut = txtRut.getText().trim();
         String correo = txtCorreo.getText().trim();
         String descripcion = txtDescripcion.getText().trim();
 
-        int cantidad = Integer.parseInt(txtCantidad.getText());
-
+        int cantidad = leerEntero(txtCantidad, "La cantidad", 2000);
         int prioridad = cbPrioridad.getValue().equals("Normal") ? 1 : 2;
 
         switch (cbTipo.getValue()) {
 
             case "FDM":
 
-                int material = cbMaterialFDM.getSelectionModel()
-                        .getSelectedIndex() + 1;
-
-                int gramos = Integer.parseInt(txtGramos.getText());
+                if (cbMaterialFDM.getValue() == null) {
+                    throw new IllegalArgumentException("Selecciona el material FDM.");
+                }
 
                 return new ImpresionFDM(
-                        0, nombre, rut, correo, descripcion,
-                        cantidad, prioridad, material, gramos
+                        id, nombre, rut, correo, descripcion, cantidad, prioridad,
+                        cbMaterialFDM.getSelectionModel().getSelectedIndex() + 1,
+                        leerEntero(txtGramos, "Los gramos", 2000)
                 );
 
             case "Resina":
 
-                int milimetros = Integer.parseInt(txtMilimetros.getText());
-
                 return new ImpresionenResina(
-                        0, nombre, rut, correo, descripcion,
-                        cantidad, prioridad, milimetros,
+                        id, nombre, rut, correo, descripcion, cantidad, prioridad,
+                        leerEntero(txtMilimetros, "Los milímetros", 1000),
                         chkCurado.isSelected()
                 );
 
             case "Laser":
 
-                int materialLaser = cbMaterialLaser.getSelectionModel()
-                        .getSelectedIndex() + 1;
-
-                int minutos = Integer.parseInt(txtMinutosCorte.getText());
+                if (cbMaterialLaser.getValue() == null) {
+                    throw new IllegalArgumentException("Selecciona el material de la plancha.");
+                }
 
                 return new Cortelaser(
-                        0, nombre, rut, correo, descripcion,
-                        cantidad, prioridad, materialLaser, minutos
+                        id, nombre, rut, correo, descripcion, cantidad, prioridad,
+                        cbMaterialLaser.getSelectionModel().getSelectedIndex() + 1,
+                        leerEntero(txtMinutosCorte, "Los minutos de corte", 240)
                 );
 
             default:
-                throw new IllegalArgumentException(
-                        "Selecciona un tipo de impresión."
-                );
+                throw new IllegalArgumentException("Selecciona un tipo de impresión.");
         }
     }
 
-    private void actualizarDatos(Impresion impresion) {
+    private int leerEntero(TextField campo, String nombre, int maximo) {
 
-        impresion.setNombre(txtNombre.getText().trim());
-        impresion.setRut(txtRut.getText().trim());
-        impresion.setCorreo(txtCorreo.getText().trim());
-        impresion.setDescripcion(txtDescripcion.getText().trim());
-        impresion.setCantidad(Integer.parseInt(txtCantidad.getText()));
+        String error = nombre + ": ingresa un número entero entre 1 y " + maximo + ".";
 
-        impresion.setPrioridad(
-                cbPrioridad.getValue().equals("Normal") ? 1 : 2
-        );
+        try {
+            int valor = Integer.parseInt(campo.getText().trim());
 
-        if (impresion instanceof ImpresionFDM) {
+            if (valor < 1 || valor > maximo) {
+                throw new IllegalArgumentException(error);
+            }
 
-            ImpresionFDM fdm = (ImpresionFDM) impresion;
+            return valor;
 
-            fdm.setMaterial(
-                    cbMaterialFDM.getSelectionModel().getSelectedIndex() + 1
-            );
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(error);
+        }
+    }
 
-            fdm.setGramos(Integer.parseInt(txtGramos.getText()));
+    private void validarDatos() {
 
-        } else if (impresion instanceof ImpresionenResina) {
+        if (cbTipo.getValue() == null ||
+                cbPrioridad.getValue() == null ||
+                txtNombre.getText().isBlank() ||
+                txtRut.getText().isBlank() ||
+                txtCorreo.getText().isBlank() ||
+                txtDescripcion.getText().isBlank()) {
 
-            ImpresionenResina resina = (ImpresionenResina) impresion;
-
-            resina.setMilimetros(
-                    Integer.parseInt(txtMilimetros.getText())
-            );
-
-            resina.setCuradoaDicional(chkCurado.isSelected());
-
-        } else if (impresion instanceof Cortelaser) {
-
-            Cortelaser laser = (Cortelaser) impresion;
-
-            laser.setMaterial_plancha(
-                    cbMaterialLaser.getSelectionModel().getSelectedIndex() + 1
-            );
-
-            laser.setMinutos_corte(
-                    Integer.parseInt(txtMinutosCorte.getText())
-            );
+            throw new IllegalArgumentException("Completa todos los campos.");
         }
     }
 
@@ -267,6 +219,7 @@ public class MainController {
             return;
         }
 
+        limpiarFormulario();
         impresionSeleccionada = seleccionada;
 
         txtNombre.setText(seleccionada.getNombre());
@@ -279,38 +232,28 @@ public class MainController {
                 seleccionada.getPrioridad() == 1 ? "Normal" : "Urgente"
         );
 
-        if (seleccionada instanceof ImpresionFDM) {
-
-            ImpresionFDM fdm = (ImpresionFDM) seleccionada;
+        if (seleccionada instanceof ImpresionFDM fdm) {
 
             cbTipo.setValue("FDM");
             cbMaterialFDM.getSelectionModel().select(fdm.getMaterial() - 1);
             txtGramos.setText(String.valueOf(fdm.getGramos()));
 
-        } else if (seleccionada instanceof ImpresionenResina) {
-
-            ImpresionenResina resina = (ImpresionenResina) seleccionada;
+        } else if (seleccionada instanceof ImpresionenResina resina) {
 
             cbTipo.setValue("Resina");
             txtMilimetros.setText(String.valueOf(resina.getMilimetros()));
             chkCurado.setSelected(resina.isCuradoaDicional());
 
-        } else if (seleccionada instanceof Cortelaser) {
-
-            Cortelaser laser = (Cortelaser) seleccionada;
+        } else if (seleccionada instanceof Cortelaser laser) {
 
             cbTipo.setValue("Laser");
-            cbMaterialLaser.getSelectionModel()
-                    .select(laser.getMaterial_plancha() - 1);
-
-            txtMinutosCorte.setText(
-                    String.valueOf(laser.getMinutos_corte())
-            );
+            cbMaterialLaser.getSelectionModel().select(laser.getMaterial_plancha() - 1);
+            txtMinutosCorte.setText(String.valueOf(laser.getMinutos_corte()));
         }
 
+        // El tipo no se puede cambiar al editar
+        cbTipo.setDisable(true);
         btnRegistrar.setText("Guardar cambios");
-
-        mostrarCampos();
     }
 
     @FXML
@@ -330,8 +273,7 @@ public class MainController {
 
         Optional<ButtonType> respuesta = alerta.showAndWait();
 
-        if (respuesta.isPresent() &&
-                respuesta.get() == ButtonType.OK) {
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
 
             try {
 
@@ -351,7 +293,6 @@ public class MainController {
 
     @FXML
     private void onCancelar() {
-
         limpiarFormulario();
     }
 
@@ -359,64 +300,11 @@ public class MainController {
 
         try {
 
-            List<Impresion> lista = dao.obtenerTodos();
-
-            tabla.setItems(
-                    FXCollections.observableArrayList(lista)
-            );
+            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
 
         } catch (PersistenciaException e) {
 
             mostrarError("No se pudieron cargar los encargos: " + e.getMessage());
-        }
-    }
-
-    private void validarDatos() {
-
-        if (cbTipo.getValue() == null ||
-                txtNombre.getText().trim().isEmpty() ||
-                txtRut.getText().trim().isEmpty() ||
-                txtCorreo.getText().trim().isEmpty() ||
-                txtDescripcion.getText().trim().isEmpty() ||
-                txtCantidad.getText().trim().isEmpty() ||
-                cbPrioridad.getValue() == null) {
-
-            throw new IllegalArgumentException(
-                    "Completa todos los campos."
-            );
-        }
-
-        if (Integer.parseInt(txtCantidad.getText()) <= 0) {
-            throw new IllegalArgumentException(
-                    "La cantidad debe ser mayor que cero."
-            );
-        }
-
-        if (cbTipo.getValue().equals("FDM")) {
-
-            if (cbMaterialFDM.getValue() == null ||
-                    txtGramos.getText().isEmpty()) {
-                throw new IllegalArgumentException(
-                        "Completa los datos de FDM."
-                );
-            }
-
-        } else if (cbTipo.getValue().equals("Resina")) {
-
-            if (txtMilimetros.getText().isEmpty()) {
-                throw new IllegalArgumentException(
-                        "Ingresa los milímetros."
-                );
-            }
-
-        } else if (cbTipo.getValue().equals("Laser")) {
-
-            if (cbMaterialLaser.getValue() == null ||
-                    txtMinutosCorte.getText().isEmpty()) {
-                throw new IllegalArgumentException(
-                        "Completa los datos del láser."
-                );
-            }
         }
     }
 
@@ -442,6 +330,7 @@ public class MainController {
 
         impresionSeleccionada = null;
 
+        cbTipo.setDisable(false);
         cbTipo.setValue(null);
         cbPrioridad.setValue(null);
 
@@ -469,28 +358,17 @@ public class MainController {
 
     private String obtenerDetalle(Impresion impresion) {
 
-        if (impresion instanceof ImpresionFDM) {
-
-            ImpresionFDM fdm = (ImpresionFDM) impresion;
-
-            String[] materiales = {"PLA", "PETG", "ABS"};
-
-            return materiales[fdm.getMaterial() - 1] +
+        if (impresion instanceof ImpresionFDM fdm) {
+            return MATERIALES_FDM[fdm.getMaterial() - 1] +
                     " / " + fdm.getGramos() + " gramos";
         }
 
-        if (impresion instanceof ImpresionenResina) {
-
-            ImpresionenResina resina = (ImpresionenResina) impresion;
-
+        if (impresion instanceof ImpresionenResina resina) {
             return resina.getMilimetros() + " mm / Curado adicional: " +
                     (resina.isCuradoaDicional() ? "Sí" : "No");
         }
 
-        if (impresion instanceof Cortelaser) {
-
-            Cortelaser laser = (Cortelaser) impresion;
-
+        if (impresion instanceof Cortelaser laser) {
             return "Material " + laser.getMaterial_plancha() +
                     " / " + laser.getMinutos_corte() + " minutos";
         }
@@ -499,18 +377,17 @@ public class MainController {
     }
 
     private void mostrarMensaje(String mensaje) {
-
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.setTitle("Información");
-        alerta.setHeaderText(null);
-        alerta.setContentText(mensaje);
-        alerta.showAndWait();
+        mostrarAlerta(Alert.AlertType.INFORMATION, "Información", mensaje);
     }
 
     private void mostrarError(String mensaje) {
+        mostrarAlerta(Alert.AlertType.ERROR, "Error", mensaje);
+    }
 
-        Alert alerta = new Alert(Alert.AlertType.ERROR);
-        alerta.setTitle("Error");
+    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
+
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
