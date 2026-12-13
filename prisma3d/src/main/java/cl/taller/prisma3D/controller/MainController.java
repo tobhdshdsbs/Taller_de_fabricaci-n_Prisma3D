@@ -31,7 +31,6 @@ public class MainController {
     @FXML private TableColumn<Impresion, Integer> colCantidad;
     @FXML private TableColumn<Impresion, Integer> colPrioridad;
     @FXML private TableColumn<Impresion, String> colDetalle;
-
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtNombre;
     @FXML private TextField txtRut;
