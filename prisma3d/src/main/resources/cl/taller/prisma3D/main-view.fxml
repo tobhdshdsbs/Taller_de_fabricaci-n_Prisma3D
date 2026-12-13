@@ -3,28 +3,32 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="644.0" prefWidth="888.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.taller.prisma3D.controller.MainController">
+<AnchorPane prefHeight="746.0" prefWidth="1112.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.taller.prisma3D.controller.MainController">
    <children>
       <Label layoutX="14.0" layoutY="14.0" prefHeight="30.0" prefWidth="522.0" style="-fx-font-size: 18; -fx-font-weight: bold;" text="TALLER FABRICACION PRISMA3D - REGISTROS DE ENCARGO" />
-      <TableView layoutX="308.0" layoutY="89.0" prefHeight="499.0" prefWidth="580.0">
+      <TableView layoutX="308.0" layoutY="89.0" prefHeight="546.0" prefWidth="796.0">
         <columns>
           <TableColumn prefWidth="35.199981689453125" text="ID" />
-          <TableColumn prefWidth="61.0" text="Tipo" />
-            <TableColumn prefWidth="109.39999389648438" text="Cliente" />
-            <TableColumn prefWidth="131.4000244140625" text="Descripcion" />
-            <TableColumn prefWidth="58.0" text="Cantidad" />
-            <TableColumn prefWidth="60.0" text="Prioridad" />
-            <TableColumn prefWidth="142.39996337890625" text="Detalle" />
+          <TableColumn prefWidth="42.600006103515625" text="Tipo" />
+            <TableColumn prefWidth="120.60003662109375" text="Nombre" />
+            <TableColumn prefWidth="75.0" text="Rut" />
+            <TableColumn prefWidth="117.79995727539062" text="Correo" />
+            <TableColumn prefWidth="133.20001220703125" text="Descripcion" />
+            <TableColumn prefWidth="70.79998779296875" text="Cantidad" />
+            <TableColumn prefWidth="69.20001220703125" text="Prioridad" />
+            <TableColumn prefWidth="126.7999267578125" text="Detalle" />
         </columns>
       </TableView>
-      <VBox layoutX="13.0" layoutY="89.0" prefHeight="499.0" prefWidth="274.0">
+      <VBox layoutX="13.0" layoutY="89.0" prefHeight="538.0" prefWidth="274.0">
          <children>
-            <GridPane prefHeight="138.0" prefWidth="216.0">
+            <GridPane prefHeight="208.0" prefWidth="274.0">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
               </columnConstraints>
               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -33,15 +37,19 @@
               </rowConstraints>
                <children>
                   <ComboBox prefWidth="150.0" GridPane.columnIndex="1" />
-                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <ComboBox prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="137.0" text="Tipo" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="135.0" text="Correo" GridPane.rowIndex="3" />
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Descripcion" GridPane.rowIndex="4" />
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Cantidad" GridPane.rowIndex="5" />
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Prioridad" GridPane.rowIndex="6" />
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="163.0" text="Nombre" GridPane.rowIndex="1" />
+                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="196.0" text="Rut" GridPane.rowIndex="2" />
                   <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="137.0" text="Tipo" />
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="135.0" text="Rut" GridPane.rowIndex="1" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Descripcion" GridPane.rowIndex="2" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="132.0" text="Cantidad" GridPane.rowIndex="3" />
-                  <Label alignment="CENTER" prefHeight="18.0" prefWidth="131.0" text="Prioridad" GridPane.rowIndex="4" />
                </children>
             </GridPane>
             <Separator prefHeight="27.0" prefWidth="274.0" />
@@ -103,7 +111,7 @@
          </children>
       </VBox>
       <Label layoutX="37.0" layoutY="63.0" prefHeight="18.0" prefWidth="101.0" text="Datos del Encargo" />
-      <HBox layoutX="13.0" layoutY="602.0" prefHeight="27.0" prefWidth="719.0">
+      <HBox layoutX="14.0" layoutY="654.0" prefHeight="27.0" prefWidth="719.0">
          <children>
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="77.0" text="Registrar" />
             <Separator orientation="VERTICAL" prefHeight="27.0" prefWidth="23.0" />

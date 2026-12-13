@@ -23,18 +23,14 @@ CREATE TABLE corte_laser (
                              CONSTRAINT uq_tipo_material_plancha UNIQUE (tipo_material_plancha)
 );
 
-CREATE TABLE cliente (
-                         rut    VARCHAR(12)  NOT NULL,
-                         nombre VARCHAR(30)  NOT NULL,
-                         correo VARCHAR(100) NOT NULL,
-                         CONSTRAINT pk_cliente PRIMARY KEY (rut),
-                         CONSTRAINT uq_cliente_correo UNIQUE (correo)
-);
+
 
 CREATE TABLE impresion (
                            id               INT         NOT NULL AUTO_INCREMENT,
                            encargo          INT         NOT NULL,
-                           rut_cliente      VARCHAR(12) NOT NULL,
+                           rut    VARCHAR(12)  NOT NULL,
+                           nombre VARCHAR(30)  NOT NULL,
+                           correo VARCHAR(100) NOT NULL,
                            descripcion      VARCHAR(20) NOT NULL,
                            cantidad         INT         NOT NULL,
                            prioridad        INT         NOT NULL,
@@ -53,7 +49,7 @@ CREATE TABLE impresion (
                            CONSTRAINT fk_impresion_tipo FOREIGN KEY (encargo) REFERENCES tipo_impresion (id_tipo),
                            CONSTRAINT fk_id_tipo_FDM FOREIGN KEY (material) REFERENCES impresion_FDM (id_tipo_FDM),
                            CONSTRAINT fk_id_corte_laser FOREIGN KEY (material_plancha) REFERENCES corte_laser (id_corte_laser),
-                           CONSTRAINT fk_impresion_cliente FOREIGN KEY (rut_cliente) REFERENCES cliente (rut),
+
 
                            CONSTRAINT ck_impresion_cantidad CHECK (cantidad BETWEEN 1 AND 2000),
                            CONSTRAINT ck_impresion_gramos CHECK (gramos BETWEEN 1 AND 1000),
